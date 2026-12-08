@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Курс SMM для ремонта</title>
+<meta name="claude:search" content="Интерактивный сайт 13-недельного курса SMM-специалиста по продвижению услуг ремонта. Ученик проходит недели, отмечает задания в чек-листах, копирует шаблоны скриптов, промптов и отчётов и сдаёт работы в Telegram. Шапка — стена из 14 гидравлических плиток, которые заполняются по мере прогресса.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: учебный план, спокойно и по делу
+   IDEA стена из барселонских гидравлических плиток: каждая неделя курса — плитка, которая «укладывается» по мере выполнения
+   PICTURE 14 плиток (13 недель + защита) в кобальтовой шапке, узор заполняется снизу вверх по доле отмеченных заданий
+   COLOUR белый, графит, кобальт как основной, жёлтый только под главное (как цена на карточках), цемент для пустого
+   TYPE Montserrat 800 для заголовков (шрифт бренда) + Inter для текста
+   LAYOUT шапка во всю ширину: заголовок сверху, стена плиток под ним, цифры прогресса строкой; ниже недели одной колонкой, шаблоны сеткой, Telegram */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e141c);--ink:light-dark(#17202b,#e8edf3);--mut:light-dark(#566170,#9ba7b5);--line:light-dark(#dfe3e8,#26313e);--cob:light-dark(#1747a6,#7fa6f2);--band:light-dark(#163f93,#0c2458);--yel:#f5c400;--cem:light-dark(#f1f3f5,#16202b);--ok:light-dark(#127a4a,#5ccf96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+a{color:var(--cob)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:#fff}
+.hero h1{font-size:clamp(32px,4.6vw,52px);max-width:18em}
+.hero p{margin:12px 0 0;max-width:46em;color:#dfe7ff}
+.wall{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,10px);margin:clamp(20px,3vw,36px) 0 18px;max-width:900px}
+.tile{position:relative;aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.08);outline:1px solid rgba(255,255,255,.22);display:block;color:#fff;text-decoration:none;overflow:hidden;transition:transform .2s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px)}
+.tile:focus-visible{outline:3px solid var(--yel)}
+.tile svg{position:absolute;inset:0;width:100%;height:100%}
+.tile b{position:absolute;left:6px;top:4px;font:800 clamp(12px,1.6vw,17px) Montserrat,sans-serif;paint-order:stroke;-webkit-text-stroke:3px #163f93;color:#fff}
+.tile.cur{outline:3px solid var(--yel)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:baseline}
+.stats div{display:flex;flex-direction:column}
+.stats strong{font:800 clamp(26px,3vw,34px)/1 Montserrat,sans-serif;white-space:nowrap}
+.stats span{color:#c9d6f5;font-size:14px}
+.stats .y strong{color:var(--yel)}
+nav.scroll{position:relative;display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+nav a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;background:var(--cem)}
+nav a:hover{background:color-mix(in srgb,var(--cob) 14%,var(--cem))}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end;margin-bottom:20px}
+.sec-h h2{font-size:clamp(26px,3vw,36px)}
+.sec-h p{margin:6px 0 0;color:var(--mut);max-width:44em}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--cob)}
+.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+.btn.pri{background:var(--cob);border-color:var(--cob);color:var(--bg)}
+.weeks{display:grid;gap:10px}
+details.wk{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+details.wk[open]{border-color:color-mix(in srgb,var(--cob) 45%,var(--line))}
+details.wk>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 16px;min-height:64px}
+details.wk>summary::-webkit-details-marker{display:none}
+.num{font:800 15px Montserrat,sans-serif;color:var(--cob);white-space:nowrap}
+.ttl{font:800 clamp(17px,2vw,20px)/1.2 Montserrat,sans-serif}
+.tag{display:inline-block;font:600 13px Inter,sans-serif;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px;background:var(--cem);color:var(--mut)}
+.tag.new{background:color-mix(in srgb,var(--yel) 35%,var(--bg));color:var(--ink)}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);white-space:nowrap}
+.bar{width:72px;height:6px;border-radius:3px;background:var(--cem);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cob)}
+.done .bar i{background:var(--ok)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:4px 16px 20px}
+.goal{grid-column:1/-1;margin:0;font-size:17px}
+.body h3{font-size:16px;margin:0 0 8px}
+.body ul{margin:0;padding-left:20px}
+.body li{margin:4px 0}
+.mat{grid-column:1/-1;margin:0;font-size:14px;color:var(--mut)}
+.chk{list-style:none;padding:0!important}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px}
+.chk label:hover{background:var(--cem)}
+.chk input{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--mut);border-radius:5px;background:var(--bg);cursor:pointer;display:grid;place-content:center}
+.chk input:checked{background:var(--ok);border-color:var(--ok)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk input:checked+span{color:var(--mut);text-decoration:line-through}
+.chk .tg span{font-weight:600}
+.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card h3{font-size:17px}
+.card .for{font-size:14px;color:var(--mut);margin:0}
+.card pre{margin:0;white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--cem);border-radius:8px;padding:12px;max-height:260px;overflow:auto}
+.card .btn{align-self:flex-start}
+.alt{background:var(--cem)}
+.rhythm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 24px;padding:0;list-style:none}
+.rhythm li{background:var(--bg);border-radius:10px;padding:14px;border-top:4px solid var(--cob)}
+.rhythm li:nth-child(3){border-top-color:var(--yel)}
+.rhythm b{display:block;font:800 18px Montserrat,sans-serif}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols .card{background:var(--bg)}
+.cols ul{margin:0;padding-left:20px}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:760px){.body{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){details.wk>summary{grid-template-columns:minmax(0,1fr) auto}.num{grid-column:1/-1}.bar{width:44px}.tile b{left:3px;top:1px}}
+@media(prefers-reduced-motion:reduce){.tile,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero band">
+ <div class="wrap">
+  <h1>SMM для ремонта под ключ: курс на 13 недель</h1>
+  <p>Учимся продвигать ремонт квартир для русско- и украиноязычных владельцев в Барселоне и на Коста-Дораде. Все практики делаем на живом проекте INKCRAFT, а в конце запускаем рекламу первому клиенту-строителю.</p>
+  <div class="wall" id="wall" aria-label="Прогресс по неделям"></div>
+  <div class="stats">
+   <div class="y"><strong id="sPct">0 %</strong><span>курса пройдено</span></div>
+   <div><strong id="sTasks">0 из 0</strong><span>заданий отмечено</span></div>
+   <div><strong id="sCur">Неделя 1</strong><span id="sCurT">сейчас в работе</span></div>
+  </div>
+ </div>
+</header>
+<nav class="scroll" aria-label="Разделы">
+ <a href="#weeks">Недели</a><a href="#templates">Шаблоны</a><a href="#telegram">Сдача в Telegram</a><a href="#rules">Правила курса</a>
+</nav>
+
+<section class="band" id="weeks">
+ <div class="wrap">
+  <div class="sec-h">
+   <div><h2>Программа по неделям</h2><p>Откройте неделю, прочитайте, что разбираем, и отмечайте задания по мере выполнения. Последний пункт каждой недели — сдать работу в Telegram.</p></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="copyProg">Скопировать прогресс</button><button class="btn" id="reset">Сбросить отметки</button></div>
+  </div>
+  <div class="weeks" id="wlist"></div>
+  <p class="note" id="saveNote">Отметки сохраняются в этом браузере на этом устройстве. Чтобы показать прогресс наставнику, нажмите «Скопировать прогресс» и вставьте текст в чат курса.</p>
+ </div>
+</section>
+
+<section class="band alt" id="templates">
+ <div class="wrap">
+  <div class="sec-h"><div><h2>Шаблоны</h2><p>Готовые тексты для заданий. Скопируйте, замените слова в квадратных скобках своими и проверьте каждую цифру.</p></div></div>
+  <div class="tpl" id="tpl"></div>
+ </div>
+</section>
+
+<section class="band" id="telegram">
+ <div class="wrap">
+  <div class="sec-h"><div><h2>Как сдавать задания в Telegram</h2><p>Уроки и объявления приходят в канал курса, а работы сдаются в группу курса: у каждой недели там своя тема.</p></div></div>
+  <ol class="rhythm">
+   <li><b>Понедельник</b>В канале выходит урок недели со ссылкой на эту страницу.</li>
+   <li><b>Среда</b>Вопросы в теме «Вопросы», наставник отвечает до вечера.</li>
+   <li><b>Пятница, 20:00</b>Срок сдачи работы в тему своей недели.</li>
+   <li><b>Воскресенье</b>Разбор: что принято, что доработать, лучшие работы.</li>
+  </ol>
+  <div class="cols">
+   <div class="card"><h3>Как сдать</h3><ul><li>Откройте тему «Неделя N» в группе курса.</li><li>Скопируйте шаблон «Сдача задания» ниже и заполните его.</li><li>Приложите файлы, скриншоты или ссылки одним сообщением.</li><li>Поставьте хэштег #неделяN, чтобы работу было легко найти.</li></ul></div>
+   <div class="card"><h3>Что значат ответы</h3><ul><li>«Принято» — неделя засчитана, можно идти дальше.</li><li>«Доработать» — поправьте пункты из ответа и пришлите в ту же ветку.</li><li>Если не успеваете к пятнице, напишите об этом в теме недели до срока.</li></ul></div>
+   <div class="card"><h3>Где ссылки</h3><p style="margin:0" id="tgLinks">Ссылки на канал и группу курса пришлёт наставник при записи.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="rules">
+ <div class="wrap">
+  <div class="sec-h"><div><h2>Правила курса</h2><p>Они действуют во всех заданиях: и для INKCRAFT, и для клиентов-строителей.</p></div></div>
+  <div class="cols">
+   <div class="card"><h3>Только правда</h3><ul><li>Только реальные фото работ: без стоковых и ИИ-интерьеров.</li><li>Только слова реальных клиентов: никаких придуманных отзывов и цифр.</li><li>Рендер подписываем «Дизайн-проект», готовую работу — «Реализовано».</li></ul></div>
+   <div class="card"><h3>Реклама</h3><ul><li>Цель — заявки, а не клики.</li><li>Первые 5 дней кампанию не трогаем.</li><li>В одном тесте меняем одно, вывод после 1 000 показов.</li></ul></div>
+   <div class="card"><h3>Заявки</h3><ul><li>Ответ в первые 15 минут.</li><li>Касания по графику, а не по настроению.</li><li>Клиент назвал срок — молчим до него.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">Курс построен на реальных цифрах рекламы INKCRAFT за ноябрь–декабрь 2026 года. Конспекты к неделям — документы 1–5 из папки «Маркетинг для продажи», их выдаёт наставник.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="panot" viewBox="0 0 100 100">
+   <rect width="100" height="100" fill="#fff"/>
+   <g fill="#1747a6"><path d="M0 0h30a30 30 0 0 1-30 30z"/><path d="M100 0v30a30 30 0 0 1-30-30z"/><path d="M0 100v-30a30 30 0 0 1 30 30z"/><path d="M100 100h-30a30 30 0 0 1 30-30z"/></g>
+   <g fill="none" stroke="#1747a6" stroke-width="3"><path d="M0 40a40 40 0 0 0 40-40"/><path d="M60 0a40 40 0 0 0 40 40"/><path d="M0 60a40 40 0 0 1 40 40"/><path d="M60 100a40 40 0 0 1 40-40"/></g>
+   <g fill="#1747a6"><ellipse cx="50" cy="30" rx="8" ry="15"/><ellipse cx="50" cy="70" rx="8" ry="15"/><ellipse cx="30" cy="50" rx="15" ry="8"/><ellipse cx="70" cy="50" rx="15" ry="8"/></g>
+   <circle cx="50" cy="50" r="9" fill="#f5c400"/>
+   <rect width="100" height="100" fill="none" stroke="#c9d3e6" stroke-width="2"/>
+  </symbol>
+  <symbol id="panotY" viewBox="0 0 100 100">
+   <rect width="100" height="100" fill="#f5c400"/>
+   <g fill="#163f93"><path d="M0 0h30a30 30 0 0 1-30 30z"/><path d="M100 0v30a30 30 0 0 1-30-30z"/><path d="M0 100v-30a30 30 0 0 1 30 30z"/><path d="M100 100h-30a30 30 0 0 1 30-30z"/><circle cx="50" cy="50" r="22"/></g>
+   <circle cx="50" cy="50" r="9" fill="#fff"/>
+  </symbol>
+ </defs>
+</svg>
+
+<script>
+{
+const W=[
+{n:1,t:'Как продаётся ремонт + ИИ-ассистент',tag:'Классика + Новое',goal:'Понять путь клиента INKCRAFT от первого поста до договора и собрать ассистента, который пишет в голосе бренда.',
+learn:['Путь клиента: пост или реклама → WhatsApp → смета → доверие → договор.','Главный страх клиента: «возьмёт аванс и исчезнет». Весь маркетинг отвечает на него.','Метрики: заявка, целевая заявка, цена заявки, договор.','Системный промпт: голос бренда и запреты («€ за м²», стоковые и ИИ-интерьеры, преувеличения). Каждый факт из ответа ИИ проверяем.'],
+tasks:['Нарисовать воронку INKCRAFT от первого касания до договора','Отметить на воронке 2 места, где теряются клиенты, и объяснить почему','Собрать системный промпт по шаблону «Промпт ассистента»','Написать ассистентом 2 поста и вычеркнуть всё, что не подтверждено фактами'],
+sub:'воронку, промпт и 2 поста',mat:'Конспект: документ 2 «Наш кейс — цифры рекламы и выводы».'},
+{n:2,t:'Клиент, конкуренты, оффер',tag:'Обновить',goal:'Знать, кому продаём, что предлагают конкуренты и чем наше предложение лучше.',
+learn:['Три сегмента: владелец живёт за границей, только что купил квартиру, инвестор под сдачу.','Библиотека рекламы Meta: если объявление живёт 30+ дней, оно, скорее всего, приносит заявки.','Оффер = что делаем + от какой цены + за какой срок + чем доказываем.'],
+tasks:['Описать 3 сегмента: страх, главный вопрос, где ищет мастера','Разобрать 5 объявлений конкурентов в Барселоне по шаблону «Разбор объявления»','Записать 3 идеи для теста на основе разбора','Сформулировать оффер INKCRAFT в одном предложении'],
+sub:'разбор 5 объявлений и 3 идеи',mat:'Конспект: документ 4 «Рынок и конкуренты».'},
+{n:3,t:'Упаковка',tag:'Обновить',goal:'Чтобы клиент, который проверяет компанию после рекламы, нашёл аккуратные профили и отзывы.',
+learn:['Google-профиль, страница Facebook, Instagram (шапка, хайлайты), сайт на трёх языках.','Профили и отзывы в Habitissimo и Cronoshare.','Пример из кейса: сайт на 111 страниц без отзывов стоит на 5-й странице Google. Отзывы и упоминания важнее количества страниц.'],
+tasks:['Пройти профили INKCRAFT по шаблону «Аудит упаковки»','Переписать хайлайты Instagram','Добавить в Google-профиль 10 реальных фото с подписями','Проверить или создать профиль в Habitissimo или Cronoshare'],
+sub:'скриншоты «до» и «после»',mat:'Конспект: документ 2, раздел «Сайт и поиск Google».'},
+{n:4,t:'Полезный контент',tag:'Обновить',goal:'Писать статьи, которые приводят клиентов из групп без единого фото работ.',
+learn:['Статьи до 1 500 знаков: licencia de obras, штрафы, cédula, IBI, правила comunidad.','Заголовок-вопрос и серия кейсов, например «Ремонт из Дублина».','Лицо без видео: фото на объекте и текст от первого лица.','Последний клиент пришёл с полезной статьи без фото работ.','Нумерованные списки пишем эмодзи-цифрами: Facebook ломает «1.».'],
+tasks:['Составить список из 8 тем на месяц','Написать 2 статьи для групп Барселоны','Написать первую часть серии «Ремонт из Дублина»','Проверить факты в статьях: законы, сроки, суммы'],
+sub:'2 статьи и часть серии',mat:'Конспект: документ 5, раздел «Текст поста».'},
+{n:5,t:'Визуал без съёмки лица',tag:'Новое',goal:'Делать карточки и видео, которые выглядят аккуратно и узнаются как бренд.',
+learn:['Белый + не больше трёх цветов: тёмный для заголовков, жёлтый только под цену, зелёный только для кнопки WhatsApp.','Одна мысль на карточке: заголовок до 5 слов, цена «от», одно доказательство, WhatsApp.','Фото ~70 % карточки. ИИ только для света и цвета, дорисовывать нельзя.','Видео 9:16, 7–30 секунд из 3–12 фото. Текст не выше ~250 px от верха и не ниже ~350 px от низа.'],
+tasks:['Сделать 4 карточки: с ценой, до/после, совет, просто фото','Смонтировать 1 видео 9:16 из реальных фото','Проверить карточки по шаблону «Формула карточки»','Подписать рендеры «Дизайн-проект», готовые работы — «Реализовано»'],
+sub:'4 карточки и видео',mat:'Конспект: документ 5 «Креативы и цены в рекламе».'},
+{n:6,t:'Группы Facebook, Telegram-чаты, доски',tag:'Новое',goal:'Получать бесплатные заявки из групп и досок и знать, какие группы работают.',
+learn:['3–4 группы в день, в одну группу не чаще раза в 3 недели.','Результат определяет группа, а не её размер: лучшие дают 90–280 просмотров на пост, большинство 10–30.','Карточка с ценой крупно собрала 9–88 просмотров, просто фото без текста — 2–4.','Полезный комментарий под постом «ищу мастера». Группы, где админ продаёт рекламу, бесплатно не трогаем.','Wallapop и Milanuncios: позиции зависят от категории.'],
+tasks:['Собрать список из 20 групп и чатов','Неделю публиковать по 3–4 поста в день','Вести таблицу просмотров по группам','Оставить 5 полезных комментариев под «ищу мастера»','Разместить объявление на Wallapop или Milanuncios'],
+sub:'таблицу просмотров и топ-5 групп',mat:'Конспект: документ 2, раздел «Бесплатные доски Facebook».'},
+{n:7,t:'Таргет Meta: запуск лид-формы',tag:'Обновить',goal:'Запустить кампанию, которая приносит заявки, а не дешёвые клики.',
+learn:['Кейс: реклама на клики в WhatsApp дала 568 кликов по 0,04 € и ноль клиентов.','Лид-форма «Высокое намерение» + SMS-подтверждение номера дала заявку примерно за 11 €.','Вопрос «Квартира уже ваша?» отсекает тех, кто «просто узнаёт цену».','Русский и украинский язык, без интересов, 7–10 € в день, одна широкая группа.'],
+tasks:['Собрать лид-форму по шаблону «Лид-форма»','Сделать 3 объявления: боль, «свои», «деньги под контролем»','Запустить кампанию на 7–10 € в день','Не менять ничего 5 дней и записать дату запуска'],
+sub:'скриншоты настроек и объявлений',mat:'Конспект: документ 2, тест 1 и тест 2.'},
+{n:8,t:'Таргет Meta: тест и выводы',tag:'Обновить',goal:'Отличать удачу от рабочего подхода и вести тесты по правилам.',
+learn:['В одном тесте меняем одно: текст, картинку или аудиторию.','Вывод только после 1 000+ показов на вариант, это около 11 €.','Главное — в первых ~125 символах текста, дальше Meta прячет под «ещё».','Рабочие рекламные кабинеты бережём: новый кабинет без истории показывал в 2–2,5 раза дороже.'],
+tasks:['Собрать цифры по трём подходам: показы, заявки, цена заявки','Выбрать победителя и объяснить выбор','Запустить следующий тест с одним изменением','Записать итог раунда в таблицу тестов'],
+sub:'таблицу теста и вывод',mat:'Конспект: документ 3, раздел «Реклама: правила текста и картинок».'},
+{n:9,t:'Заявка → договор',tag:'Новое',goal:'Довести заявку до договора: заявки теряются на дожиме, а не в рекламе.',
+learn:['Ответ в первые 15 минут, квалификация звонком.','Метки: горячий, тёплый, холодный, не клиент.','Касания после сметы: через 1 день, 3–4 дня, 7–10 дней, 20–30 дней.','Граница между дожимом и давлением: назвал срок — молчим до него.','Смета в трёх вариантах и ответ на «дорого» ценностью, а не скидкой.'],
+tasks:['Сделать таблицу заявок по шаблону','Подготовить скрипт первого звонка','Написать 4 сообщения дожима по графику','Подготовить ответ на «дорого»','Провести учебный звонок с однокурсником и записать его'],
+sub:'таблицу, скрипты и запись звонка',mat:'Конспект: документ 3 «Плейбук — заявки, дожим, реклама».'},
+{n:10,t:'Отзывы и репутация',tag:'Новое',goal:'Собирать отзывы спокойно и регулярно и правильно отвечать на любые.',
+learn:['Просим только спокойных и довольных клиентов.','Готовые тексты просьбы на русском и испанском.','Хороший отзыв: ответ до 100 слов, без шаблонов, о самой работе.','Плохой отзыв: благодарим, признаём, не спорим, приглашаем обсудить.'],
+tasks:['Расписать сценарий сбора отзыва после сдачи объекта','Подготовить просьбу об отзыве на русском и испанском','Написать ответы на один хороший и один плохой отзыв','Составить список из 5 прошлых клиентов, у кого попросить отзыв'],
+sub:'сценарий и тексты',mat:'Конспект: документ 3, раздел «Ответы на отзывы».'},
+{n:11,t:'Аналитика и автоматизация',tag:'Новое',goal:'Видеть всю цепочку от показа до договора и считать экономику до запуска рекламы.',
+learn:['Цепочка: показы → заявки → разговоры → договоры.','Отчёт раз в 2 недели, договоры пишем только по факту.','Экономика предложения: пример «ванна → поддон за 1 день» — себестоимость 1 560–1 790 € при цене около 1 800 €, маржа тонкая.','Автоматизация в Make или n8n: заявка → таблица → уведомление.'],
+tasks:['Сделать отчёт за 2 недели по шаблону','Посчитать экономику одного предложения по чек-листу','Настроить одну автоматизацию: заявка из лид-формы → таблица → сообщение','Записать 3 вывода и 1 решение по итогам отчёта'],
+sub:'отчёт и расчёт экономики',mat:'Конспект: документ 5, раздел «Экономика предложения».'},
+{n:12,t:'Клиенты-строители: поиск и продажа',tag:'Новое',goal:'Найти первого клиента-строителя и договориться о старте рекламы.',
+learn:['Кому продаём: одиночки и бригады с объявлениями на досках.','Личные сообщения в WhatsApp, 10–15 в день, без спама.','Оффер: работа 250–350 €, рекламный бюджет от 210–300 €, оплата 100 % вперёд.','Что обещаем и чего нет; что считаем заявкой и целевой заявкой.','GDPR: пишем только по деловому поводу, по первой просьбе удаляем контакт, базу никому не передаём.'],
+tasks:['Собрать базу из 50 строителей с досок','Отправить 50 личных сообщений, по 10–15 в день','Вести таблицу ответов','Провести 1 созвон и договориться о старте'],
+sub:'таблицу сообщений и итог созвона',mat:'Конспект: документ 1 «Наше предложение строителям».'},
+{n:13,t:'Клиенты-строители: запуск, отчёт, защита',tag:'Новое',goal:'Запустить рекламу одному строителю под ключ и защитить результат.',
+learn:['Доступ к рекламному кабинету клиента с ролью «рекламодатель».','Разбор конкурентов в его городе, 3–4 карточки из его фото, лид-форма.','Ведение месяц, отчёт раз в 2 недели.','Бесплатная переделка, если заявка дороже 45 €.','Защита по цепочке показы → заявки → разговоры → договоры.'],
+tasks:['Получить доступ «рекламодатель» к кабинету клиента','Разобрать конкурентов в городе клиента','Сделать 3–4 карточки из его фото и лид-форму','Запустить кампанию и сдать первый отчёт','Подготовить защиту итогов курса на 10 минут'],
+sub:'отчёт и защиту',mat:'Конспекты: документы 1–5.'}
+];
+
+const T=[
+{t:'Сдача задания',f:'Telegram, каждая неделя',x:`#неделя[N]
+Неделя [N]: [название]
+Что сделал(а):
+1️⃣ [пункт]
+2️⃣ [пункт]
+3️⃣ [пункт]
+Ссылки и файлы: [ссылки]
+Главный вывод: [одно предложение]
+Где нужна помощь: [вопрос или «нет»]`},
+{t:'Промпт ассистента',f:'Неделя 1',x:`Ты — маркетолог INKCRAFT: ремонт квартир под ключ в Барселоне и на Коста-Дораде для русско- и украиноязычных владельцев.
+Пиши на «вы», спокойно, конкретно, с цифрами. Без восклицательных знаков подряд и без слов «лучший», «качественно».
+Главный страх клиента — «возьмёт аванс и исчезнет». Каждый текст отвечает на него фактами: этапы в фото, фиксированная смета, понятный договор.
+Нельзя: цены «€ за м²», стоковые и ИИ-интерьеры, преувеличения, придуманные отзывы и цифры.
+Если не знаешь факта, напиши [уточнить] вместо выдумки.
+Факты о компании: [вставьте факты из документа «Обо мне»]`},
+{t:'Разбор объявления конкурента',f:'Недели 2 и 13',x:`Компания: [название]
+Сколько дней живёт объявление: [дни] (30+ — скорее всего, работает)
+Формат: [карточка / до-после / видео / карусель]
+Заголовок и первые 125 символов: [текст]
+На какой страх или желание бьёт: [ответ]
+Цена «от» или её нет: [ответ]
+Куда ведёт: [лид-форма / WhatsApp / сайт]
+Что взять себе: [идея]`},
+{t:'Аудит упаковки',f:'Неделя 3',x:`Google-профиль: категория, часы, 10+ реальных фото, ответы на все отзывы — [да/нет]
+Facebook: обложка из реальной работы, кнопка WhatsApp, контакты — [да/нет]
+Instagram: в шапке что, где и как связаться, хайлайты «Работы», «Как работаем», «Отзывы», «Цены» — [да/нет]
+Сайт: три языка, WhatsApp на каждой странице — [да/нет]
+Habitissimo / Cronoshare: профиль и отзывы — [да/нет]
+Три главные правки: [список]`},
+{t:'Формула карточки',f:'Неделя 5',x:`Заголовок до 5 слов: [что делаем]
+Цена «от»: [сумма] — реальный минимальный вариант, не приманка
+Одно доказательство: [срок / гарантия / до-после]
+WhatsApp: всегда в одном и том же месте
+Пример: «Ванная под ключ за 3 недели · от 3 500 € · WhatsApp»
+Проверка: белый + не больше 3 цветов, жёлтый только под цену, не больше 3 строк текста, без капса и «СКИДКА!!!»`},
+{t:'Лид-форма',f:'Недели 7 и 13',x:`Тип: «Высокое намерение» + подтверждение номера по SMS
+Вопросы:
+1. Где квартира? [город / район]
+2. Квартира уже ваша? [да / покупаю / снимаю]
+3. Какой ремонт? [ванная / кухня / косметика / полностью]
+4. Когда хотите начать? [в этом месяце / 1–3 месяца / позже]
+5. Имя и телефон
+После отправки: кнопка «Отправить фото в WhatsApp»`},
+{t:'Первый звонок',f:'Неделя 9',x:`Звоним в первые 15 минут. 1–2 вопроса из каждой группы, не как анкета.
+Объект: квартира уже ваша? Район, метраж, лифт, старый или новый дом? Что делаем?
+Срочность: есть что-то срочное — течь, сдача жильцам?
+Сроки: к какой дате закончить? Когда готовы начать?
+Бюджет: «На какую сумму ориентируетесь? Спрашиваю, чтобы сразу предложить подходящий вариант, а не самый дорогой».
+Кто решает: вы или вместе с кем-то? Будете здесь во время ремонта?
+Всегда: «Откуда вы о нас узнали?»
+Метка: горячий / тёплый / холодный / не клиент`},
+{t:'Дожим после сметы',f:'Неделя 9',x:`Через 1 день: «[Имя], добрый день! Это [имя]. Смета до вас дошла? Если что-то непонятно, объясню по телефону за 5 минут».
+Через 3–4 дня: конкретный совет по его ванной или кухне — как сэкономить или избежать проблемы.
+Через 7–10 дней: «Мы составляем график на [месяц]. Если хотите начать в [месяц], скажите, и я придержу место». Только если это правда.
+Через 20–30 дней: «Больше не буду беспокоить. Если вернётесь к ремонту, пишите, смета действует до [дата]».
+После двух сообщений без ответа — позвонить.`},
+{t:'Ответ на «дорого»',f:'Неделя 9',x:`«Понимаю. Давайте покажу, из чего складывается цена: [что входит]. Цену по смете фиксируем, а если при вскрытии найдётся скрытое, считаем отдельно и согласуем заранее. Могу предложить базовый вариант за [сумма]: что в нём будет иначе — [пояснение]».
+Уступаем составом работ, а не ценой за тот же объём.`},
+{t:'Таблица заявок',f:'Недели 9 и 11',x:`Колонки:
+Дата и время заявки | Источник | Имя | Телефон | Город | Квартира своя? | Что делаем | Когда начать | Бюджет | Метка | Дата звонка | Смета отправлена | Касание 1 / 2 / 3 / 4 | Итог | Слова клиента дословно`},
+{t:'Просьба об отзыве',f:'Неделя 10',x:`RU: «[Имя], спасибо, что доверили нам ремонт. Если вам понравилось, как мы работали, оставьте, пожалуйста, пару слов в Google: [ссылка]. Это очень помогает людям, которые ищут мастеров, говорящих по-русски».
+
+ES: «[Nombre], gracias por confiar en nosotros. Si le ha gustado nuestro trabajo, ¿podría dejarnos una breve reseña en Google? [enlace]. Nos ayuda mucho. ¡Gracias!»`},
+{t:'Отчёт раз в 2 недели',f:'Недели 11 и 13',x:`Период: [даты]   Бюджет: [€]
+Показы: [N]   Цена 1 000 показов: [€]
+Заявки: [N]   Цена заявки: [€]
+Целевые заявки: [N]   Цена целевой: [€]
+Разговоры: [N]   Сметы: [N]
+Договоры (только факт): [N]
+Что тестировали: [одно изменение]
+Вывод: [что сработало и почему]
+Решение на 2 недели: [что меняем]`},
+{t:'Экономика предложения',f:'Неделя 11',x:`Предложение: [название], цена для клиента: [€]
+Прямые расходы: мастера [€], материалы [€], вывоз мусора [€], парковка [€]
+Что обычно забывают:
+— машина и время водителя: 30–60 €
+— замеры, которые не стали заказом: 50–100 € на проданную работу
+— реклама на одну продажу: 50–150 € (заявка 10–20 €, покупает 1 из 5–10)
+— резерв на гарантию: 3–5 %
+— своё время на звонки и закупку
+Себестоимость: [€]   Маржа: [€ и %]
+Чем поднять чек: [допродажи отдельными строками]`},
+{t:'Первое сообщение строителю',f:'Неделя 12',x:`«[Имя], добрый день! Увидел(а) ваше объявление на [доска] о [вид работ]. Я веду рекламу ремонта для русскоязычных клиентов в Каталонии: заявки через Facebook и Instagram, сейчас около 11 € за заявку на нашем проекте. Могу за 10 минут по телефону показать цифры и как это выглядит. Удобно на этой неделе?»
+Если человек не хочет общаться — больше не пишем и удаляем контакт.`}
+];
+
+const KEY='inkcraft-smm-course-v1';
+let st={};
+let canSave=true;
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){canSave=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){canSave=false;document.getElementById('saveNote').textContent='Этот браузер не сохраняет отметки: после закрытия страницы они пропадут. Скопируйте прогресс перед уходом.'}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ids=w=>[...w.tasks.map((_,i)=>`w${w.n}-${i}`),`w${w.n}-tg`];
+const pct=w=>{const a=ids(w);return a.filter(i=>st[i]).length/a.length};
+
+const wl=document.getElementById('wlist');
+wl.innerHTML=W.map(w=>`<details class="wk" id="w${w.n}">
+<summary><span class="num">Неделя ${w.n}</span><span class="ttl">${esc(w.t)}<span class="tag ${w.tag.includes('Новое')?'new':''}">${esc(w.tag)}</span></span><span class="prog"><span class="cnt"></span><span class="bar"><i></i></span></span></summary>
+<div class="body"><p class="goal">${esc(w.goal)}</p>
+<div><h3>Что разбираем</h3><ul>${w.learn.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>
+<div><h3>Задания</h3><ul class="chk">${w.tasks.map((t,i)=>`<li><label><input type="checkbox" id="w${w.n}-${i}"><span>${esc(t)}</span></label></li>`).join('')}<li class="tg"><label><input type="checkbox" id="w${w.n}-tg"><span>Сдать в Telegram: ${esc(w.sub)}</span></label></li></ul></div>
+<p class="mat">${esc(w.mat)}</p></div></details>`).join('');
+
+document.getElementById('tpl').innerHTML=T.map((t,i)=>`<div class="card"><h3>${esc(t.t)}</h3><p class="for">${esc(t.f)}</p><pre id="tp${i}">${esc(t.x)}</pre><button class="btn" data-copy="${i}">Копировать</button></div>`).join('');
+
+const wall=document.getElementById('wall');
+const tile=(n,p,final)=>{const h=Math.round(100*p);return `<a class="tile" href="#w${final?13:n}" data-n="${n}" aria-label="${final?'Защита':'Неделя '+n}: ${h} %"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><clipPath id="c${n}"><rect x="0" y="${100-h}" width="100" height="${h}"/></clipPath></defs><g clip-path="url(#c${n})"><use href="#${final?'panotY':'panot'}" width="100" height="100"/></g></svg><b>${final?'Защита':n}</b></a>`};
+
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),1800)};
+
+const render=()=>{
+ let all=0,done=0,cur=null;
+ W.forEach(w=>{const a=ids(w);all+=a.length;const d=a.filter(i=>st[i]).length;done+=d;
+  const el=document.getElementById('w'+w.n);el.querySelector('.cnt').textContent=`${d} из ${a.length}`;el.querySelector('.bar i').style.width=(100*d/a.length)+'%';el.classList.toggle('done',d===a.length);
+  if(!cur&&d<a.length)cur=w;
+  a.forEach(i=>{document.getElementById(i).checked=!!st[i]})});
+ const fin=done===all?1:0;
+ wall.innerHTML=W.map(w=>tile(w.n,pct(w),false)).join('')+tile(14,fin,true);
+ if(cur){const t=wall.querySelector(`[data-n="${cur.n}"]`);t&&t.classList.add('cur')}
+ document.getElementById('sPct').textContent=Math.round(100*done/all)+' %';
+ document.getElementById('sTasks').textContent=`${done} из ${all}`;
+ document.getElementById('sCur').textContent=cur?`Неделя ${cur.n}`:'Курс пройден';
+ document.getElementById('sCurT').textContent=cur?cur.t:'осталась защита';
+ return cur;
+};
+
+wl.addEventListener('change',e=>{const i=e.target;if(i.type!=='checkbox')return;if(i.checked)st[i.id]=true;else delete st[i.id];save();render()});
+
+const copyText=(txt,msg)=>{const ok=()=>toast(msg);const fb=()=>{const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();toast(r?msg:'Не удалось скопировать: выделите текст вручную')};
+ try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}};
+
+document.getElementById('tpl').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;copyText(T[+b.dataset.copy].x,'Шаблон скопирован')});
+document.getElementById('copyProg').addEventListener('click',()=>{const lines=W.map(w=>{const a=ids(w),d=a.filter(i=>st[i]).length;return `${d===a.length?'✅':d?'◐':'○'} Неделя ${w.n}: ${d} из ${a.length}`});copyText('Мой прогресс по курсу:\n'+lines.join('\n'),'Прогресс скопирован')});
+
+let undo=null;
+document.getElementById('reset').addEventListener('click',e=>{const b=e.currentTarget;
+ if(undo){st=undo;undo=null;save();render();b.textContent='Сбросить отметки';toast('Отметки возвращены');return}
+ if(b.dataset.arm){undo=st;st={};save();render();b.dataset.arm='';b.textContent='Вернуть отметки';toast('Отметки сброшены');setTimeout(()=>{if(undo){undo=null;b.textContent='Сбросить отметки'}},10000);return}
+ b.dataset.arm='1';b.textContent='Точно сбросить?';setTimeout(()=>{if(b.dataset.arm){b.dataset.arm='';b.textContent='Сбросить отметки'}},4000)});
+
+const openHash=()=>{const m=/^#w(\d+)$/.exec(location.hash);if(m){const d=document.getElementById('w'+m[1]);if(d){d.open=true;d.scrollIntoView({block:'start'})}}};
+const cur=render();
+if(/^#w\d+$/.test(location.hash))openHash();else if(cur)document.getElementById('w'+cur.n).open=true;
+window.addEventListener('hashchange',openHash);
+}
+</script>
+</body>
+</html>
